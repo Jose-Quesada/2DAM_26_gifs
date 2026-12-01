@@ -54,11 +54,13 @@ export class GifsService {
           ...history,
           [query.toLowerCase()]: items,
         }));
-      })
+      }),
+      tap(()=>{console.log(this.searchHistory())})
    )
   }
 
   getHistoryGifs(query: string): Gif[] {
+    console.log(this.searchHistory())
   return this.searchHistory()[query.toLowerCase()] ?? [];
 }
 }

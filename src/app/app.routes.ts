@@ -18,6 +18,11 @@ export const routes: Routes = [
         loadComponent: () => import('./gifs/pages/search-page/search-page'),
       },
       {
+        path: 'history/:query',
+        // 3. Carga perezosa del Buscador (solo se descarga al navegar a /search)
+        loadComponent: () => import('./gifs/pages/gif-history/gif-history'),
+      },
+      {
         // 4. Comodín hijo: cualquier subruta no reconocida bajo /dashboard redirige a /dashboard/trending
         path: '**',
         redirectTo: 'trending',
