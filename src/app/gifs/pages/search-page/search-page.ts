@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { GifList } from '@gifs/components/gif-list/gif-list';
 import { Gif } from '@gifs/interfaces/gif.interface';
+import { GifsService } from '@gifs/services/gifs';
 
 @Component({
   imports: [GifList],
@@ -9,10 +10,17 @@ import { Gif } from '@gifs/interfaces/gif.interface';
   templateUrl: './search-page.html',
 })
 export default class SearchPage {
+  gifs = signal<Gif[]>([]);
+  gifService = inject(GifsService)
 
-  onSearch(query: string){
-    console.log(query);
+  onSearch(query: string) {
+    const cleanQuery = query.trim();
+    if (!cleanQuery) return;
+
+    this.gifService.searchGifs(cleanQuery).subscribe((resp) => {
+      this.gifs.set(resp);
+    });
   }
 
-  gifs = signal<Gif[]>([]);
+
 }
