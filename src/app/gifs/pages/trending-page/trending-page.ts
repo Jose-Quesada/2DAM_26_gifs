@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { GifList } from '@gifs/components/gif-list/gif-list';
 import { GifsService } from '@gifs/services/gifs';
 
@@ -25,6 +25,7 @@ const imageUrls: string[] = [
 })
 export default class TrendingPage {
   private gifService = inject(GifsService)
+  scrollDivRef = viewChild<ElementRef<HTMLDivElement>>('groupDiv');
 
   gifs = computed(()=>{
     return this.gifService.trendingGifs()
@@ -33,5 +34,20 @@ export default class TrendingPage {
 
   constructor(){
 
+  }
+
+  onScroll(event: Event) {
+    const scrollDiv = this.scrollDivRef()?.nativeElement;
+    if (!scrollDiv) return;
+
+    const scrollTop = scrollDiv.scrollTop;
+  const clientHeight = scrollDiv.clientHeight;
+  const scrollHeight = scrollDiv.scrollHeight;
+
+  const isAtBottom = scrollTop + clientHeight + 300 >= scrollHeight;
+
+  if (isAtBottom) {
+    this.gifService.loadTrendingGifs();
+  }
   }
 }

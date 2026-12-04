@@ -8,4 +8,7 @@ import { SideMenuOptions } from './side-menu-options/side-menu-options';
   styleUrl: './side-menu.css',
   templateUrl: './side-menu.html',
 })
-export class SideMenu {}
+export class SideMenu {
+
+  
+}
